@@ -4,6 +4,7 @@ FROM node:18 as builder
 
 WORKDIR /build
 
+# Package sy start hony wali jitni bhi file hain unha ly ao
 COPY package*.json .
 RUN npm install
 
@@ -11,8 +12,6 @@ COPY src/ src/
 COPY tsconfig.json tsconfig.json
 
 RUN npm run build
-
-
 
 # Stage 2
 
